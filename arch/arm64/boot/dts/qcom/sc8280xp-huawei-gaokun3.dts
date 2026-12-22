@@ -820,8 +820,10 @@
 		reg = <0>;
 
 		// TODO: power supply, always on rencently
-		interrupts-extended = <&tlmm 175 IRQ_TYPE_LEVEL_LOW>;
+		interrupts-extended = <&tlmm 175 IRQ_TYPE_EDGE_FALLING>;
 		reset-gpios = <&tlmm 99 GPIO_ACTIVE_LOW>;
+		mode-gpios = <&tlmm 174 GPIO_ACTIVE_HIGH>;
+		himax,cascade = <&thp_slave>;
 
 		panel = <&panel>;
 
@@ -964,19 +966,11 @@
 
 	status = "okay";
 
-	/*
-	 * The cascade slave of the panel's HX83121A pair, which senses the
-	 * active pen (ACPI THPB/HIMX0002 on \_SB.SP21).  It has no reset line
-	 * of its own: it is reset together with the master.
-	 */
-	pen@0 {
-		compatible = "himax,hx83121a-pen-slave";
+	thp_slave: touchscreen@0 {
+		compatible = "himax,hx83121a-ts";
 		reg = <0>;
 
-		interrupts-extended = <&tlmm 39 IRQ_TYPE_LEVEL_LOW>;
-
-		/* re-initialised after the screen comes back on */
-		panel = <&panel>;
+		interrupts-extended = <&tlmm 39 IRQ_TYPE_EDGE_FALLING>;
 
 		spi-max-frequency = <12000000>;
 

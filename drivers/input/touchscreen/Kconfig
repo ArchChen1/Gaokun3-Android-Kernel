@@ -1414,6 +1414,15 @@ config TOUCHSCREEN_HIMAX_HX83112B
 	  To compile this driver as a module, choose M here: the
 	  module will be called himax_hx83112b.
 
+config TOUCHSCREEN_HIMAX_HX83121A_THP
+	tristate "Himax HX83121A host-processing touch transport"
+	depends on SPI && DRM
+	help
+	  SPI transport for the Himax HX83121A touch controller paired with a
+	  userspace touch daemon (egotouchd).  It exposes raw master/slave
+	  frames and bus transfers through /dev/himax_thp and leaves chip
+	  initialization and touch processing to userspace.
+
 config TOUCHSCREEN_HIMAX_HX83121A_SPI
 	tristate "Himax HX83121A SPI touchscreen driver"
 	depends on SPI
